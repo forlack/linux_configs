@@ -18,6 +18,7 @@ On CachyOS/Linux, use the default files. On macOS, use the `*.macos.*` files and
 | `~/.claude/hooks/notify-done.sh`       | `claude/hooks/notify-done.sh` |
 | `~/.codex/config.toml`                 | `codex/config.toml` on Linux, `codex/config.macos.toml` on macOS |
 | `~/.codex/hooks/bell.sh`               | `codex/hooks/bell.sh`      |
+| `~/.gitconfig`                         | `git/gitconfig` on Linux (credential helper path is `/usr/bin/gh`; not wired into `sync-macos.sh`). Uses the GitHub noreply email so commits don't expose the Gmail address |
 
 Firefox macOS profile `user.js` links to `firefox/user.macos.js`; find the active
 profile through `about:profiles` (profile directory names vary by machine).
