@@ -1,9 +1,9 @@
-model = "gpt-5.6-sol"
-model_reasoning_effort = "medium"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "low"
 approval_policy = "never"
 sandbox_mode = "danger-full-access"
 approvals_reviewer = "user"
-[projects."/home/chase/logicgates"]
+[projects."/home/chase/Programming/logicgates"]
 trust_level = "trusted"
 
 [projects."/home/chase/Programming"]
@@ -21,10 +21,43 @@ trust_level = "trusted"
 [projects."/home/chase/Programming/hifi"]
 trust_level = "trusted"
 
-[projects."/home/chase/deck"]
+[projects."/home/chase/Documents/deck"]
 trust_level = "trusted"
 
-[projects."/home/chase/YM-camp"]
+[projects."/home/chase/Documents/YM-camp"]
+trust_level = "trusted"
+
+[projects."/home/chase/Documents/business-plan"]
+trust_level = "trusted"
+
+[projects."/home/chase/Programming/md-viewer"]
+trust_level = "trusted"
+
+[projects."/home/chase/Programming/MicroController/hifi"]
+trust_level = "trusted"
+
+[projects."/home/chase/Programming/MicroController/hot-tub"]
+trust_level = "trusted"
+
+[projects."/home/chase/Programming/guitar/tuner"]
+trust_level = "trusted"
+
+[projects."/tmp/mdreview-baseline-X5Gfvv"]
+trust_level = "trusted"
+
+[projects."/tmp/mdreview-optimized-i7VGhY"]
+trust_level = "trusted"
+
+[projects."/home/chase/Programming/experiments/zeke"]
+trust_level = "trusted"
+
+[projects."/home/chase/Programming/voice2text"]
+trust_level = "trusted"
+
+[projects."/home/chase/tg"]
+trust_level = "trusted"
+
+[projects."/home/chase/Applications/timegraphers/tg-xyz"]
 trust_level = "trusted"
 
 [notice]
@@ -36,10 +69,14 @@ hide_full_access_warning = true
 [tui]
 status_line = ["model-with-reasoning", "current-dir", "git-branch", "context-remaining", "five-hour-limit", "weekly-limit", "permissions"]
 status_line_use_colors = true
+screen_reader_detection_done = true
+resume_cwd = "session"
 
 [tui.model_availability_nux]
 "gpt-5.5" = 4
 "gpt-5.6-sol" = 4
+gpt-6-astra = 4
+"gpt-6.1-sol" = 4
 
 [plugins."gmail@openai-curated"]
 enabled = true
@@ -69,3 +106,7 @@ trusted_hash = "sha256:0a7ec681d7bbe96f21e0292e5875589f542b2a5f98d3a3f147ea51b65
 
 [features]
 hooks = true
+
+[mcp_servers.solidcraft]
+command = "/tmp/.mount_solidcCOfenp/usr/bin/solidcraft-cli"
+args = ["mcp"]
