@@ -387,15 +387,6 @@
                 }
               ],
               "background": "background",
-              "corners": {
-                "radii": [
-                  11,
-                  11,
-                  11,
-                  11
-                ],
-                "outside": "chrome"
-              },
               "divider": {
                 "width": 1,
                 "color": "border"
@@ -407,7 +398,8 @@
               "children": [],
               "size": {
                 "px": 8
-              }
+              },
+              "hidden": true
             }
           ],
           "resizable": false
@@ -418,7 +410,8 @@
           "children": [],
           "size": {
             "px": 8
-          }
+          },
+          "hidden": true
         }
       ],
       "resizable": false
