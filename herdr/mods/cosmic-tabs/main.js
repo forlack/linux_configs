@@ -1,6 +1,6 @@
 import { View, div, svg, image } from "gpui-kit";
 import { Button, h_flex, Scrollbar, ScrollHandle } from "gpui-base";
-import { spaces, panes, checking, run, openOverlay, theme, window, shared, setShared, layout, settings } from "herdr";
+import { spaces, panes, checking, run, exec, home, openOverlay, theme, window, shared, setShared, layout, settings } from "herdr";
 import { SIDEBAR, DEFAULT_SIDEBAR_WIDTH, expanded, findNode, railWidth, sidebarMode, sidebarWidthKey, resizeSidebar, rememberWidth, toggleSidebar, hideSidebar, showSidebar } from "./sidebar.js";
 
 
@@ -50,10 +50,61 @@ function savedPanels() {
 }
 
 export default class Tabs extends View {
-  init() {
+  init(_props, cx) {
     this.pressed = null;
     this.scroll = ScrollHandle.new();
     this.swipe = { acc: 0, steps: 0, at: 0, last: 0 };
+    this.awake = false;
+    this.awakeBusy = false;
+    if (!checking()) {
+      this.checkAwake(cx);
+      cx.timer.every(5000, cx => {
+        if (window()?.visible !== false && !this.awakeBusy) this.checkAwake(cx);
+      });
+    }
+  }
+
+  checkAwake(cx) {
+    const mac = window()?.platform === "macos";
+    const pattern = mac ? "caffeinate -di" : "dontSleep Script";
+    cx.spawn(async cx => {
+      try {
+        const r = await exec("pgrep", ["-f", pattern], { timeout: 3000 });
+        const on = r.code === 0;
+        if (on !== this.awake) {
+          this.awake = on;
+          cx.notify();
+        }
+      } catch {}
+    });
+  }
+
+  toggleAwake(cx) {
+    if (this.awakeBusy) return;
+    const mac = window()?.platform === "macos";
+    const next = !this.awake;
+    this.awake = next;
+    this.awakeBusy = true;
+    cx.notify();
+
+    cx.spawn(async cx => {
+      try {
+        if (next) {
+          const cmd = mac
+            ? "nohup caffeinate -di </dev/null >/dev/null 2>&1 &"
+            : `nohup "${home()}/.local/bin/dontSleep" </dev/null >/dev/null 2>&1 &`;
+          await exec("sh", ["-c", cmd], { timeout: 5000 });
+        } else {
+          const cmd = mac
+            ? 'pkill -f "caffeinate -di" || true'
+            : 'pkill -f "dontSleep Script" || true; pkill -f "/dontSleep$" || true';
+          await exec("sh", ["-c", cmd], { timeout: 5000 });
+        }
+      } catch {}
+      this.awakeBusy = false;
+      this.checkAwake(cx);
+      cx.notify();
+    });
   }
 
   savePanel(space, value) {
@@ -271,11 +322,36 @@ export default class Tabs extends View {
       .child(div().h(TAB_HEIGHT).self_end().flex_none().flex().items_center()
         .child(button("tab-new", svg("mods/workspace-chrome/plus.svg").size(15), "New tab", () => openOverlay({ mod: "cosmic-new-menu", kind: "popup", width: 250, height: 512 }))))
       .child(div().flex_1())
-      .child(h_flex().h(TAB_HEIGHT).self_end().flex_none().items_center()
-        .when(panelIcons && enabled.includes("files"), el => el.child(panelButton("files", "Files", "mods/files/file.svg")))
-        .when(panelIcons && enabled.includes("changes"), el => el.child(panelButton("changes", "Changes", "mods/changes/changes.svg")))
+      .child(h_flex().h(TAB_HEIGHT).self_end().flex_none().items_center().gap(2)
+        .child(
+          h_flex()
+            .id("top-dont-sleep")
+            .h(26)
+            .px(7)
+            .gap(4)
+            .flex_none()
+            .items_center()
+            .justify_center()
+            .rounded(6)
+            .cursor_pointer()
+            .bg(this.awake ? t.selected : "#00000000")
+            .border_1()
+            .border_color(this.awake ? t.working : "#00000000")
+            .text_size(11)
+            .font_semibold()
+            .text_color(this.awake ? t.working : t.muted)
+            .hover(s => s.bg(this.awake ? t.selected : t.hover).text_color(this.awake ? t.working : t.foreground))
+            .accessibility_label(this.awake ? "Keep awake: ON" : "Keep awake: OFF")
+            .tooltip(this.awake ? "dontSleep: ON (click to allow sleep)" : "dontSleep: OFF (click to stay awake)")
+            .on_mouse_down("left", stop)
+            .on_click((_e, cx) => this.toggleAwake(cx))
+            .when(this.awake, el => el.child(div().w(5).h(5).rounded(3).bg(t.working).flex_none()))
+            .child("Zzz"),
+        )
         .child(button("top-quota", div().text_size(12).font_semibold().child("%"), "Agent quota (% left)", () => openOverlay({ mod: "quota-popup", kind: "popup", width: 360, height: 470 })))
         .child(button("top-settings", svg("mods/workspace-chrome/settings.svg").size(15), "Settings", () => run("app.settings")))
+        .when(panelIcons && enabled.includes("files"), el => el.child(panelButton("files", "Files", "mods/files/file.svg")))
+        .when(panelIcons && enabled.includes("changes"), el => el.child(panelButton("changes", "Changes", "mods/changes/changes.svg")))
         .when(w?.buttons, el => el.child(h_flex().ml(compact ? 0 : 16).gap(compact ? 4 : 8).flex_none()
           .child(button("minimize", windowIcon("min"), "Minimize", () => run("window.minimize"), !windows, captionSize))
           .child(button("maximize", windowIcon(w.maximized ? "restore" : "max"), w.maximized ? "Restore" : "Maximize", () => run("window.maximize"), !windows, captionSize))
