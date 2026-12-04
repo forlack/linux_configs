@@ -21,7 +21,7 @@ set -U __done_min_cmd_duration 10000
 set -U __done_notification_urgency_level low
 
 function fish_greeting
-    if not set -q TMUX
+    if not set -q TMUX; and not set -q HC_TERMINAL_ID
         if command -q fastfetch
             fastfetch
         end

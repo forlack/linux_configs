@@ -32,6 +32,8 @@ fi
 ln -sf "$repo_dir/codex/config.macos.toml" "$HOME/.codex/config.toml"
 ln -sf "$repo_dir/codex/hooks/bell.sh" "$HOME/.codex/hooks/bell.sh"
 
+"$repo_dir/herdr/link.sh"
+
 
 if [[ ! -d "$HOME/.tmux/plugins/tpm" ]]; then
   git clone https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"

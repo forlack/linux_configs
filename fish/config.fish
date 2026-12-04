@@ -4,9 +4,9 @@ function ripdvd --description "Rip a DVD to Jellyfin"
     command rip-dvd-movie $argv
 end
 
-# Only show greeter outside of tmux (i.e., fresh kitty sessions)
+# Skip the greeting in tmux and Herdr's integrated terminal.
 function fish_greeting
-    if not set -q TMUX
+    if not set -q TMUX; and not set -q HC_TERMINAL_ID
         fastfetch
     end
 end
@@ -23,6 +23,10 @@ function update --description "Update repository and AUR packages, then clean ca
     command /home/chase/.local/bin/update $argv
 end
 
+
+# Default editor
+set -gx EDITOR "code --wait"
+set -gx VISUAL "code --wait"
 
 # Added by Antigravity CLI installer
 set -gx PATH "/home/chase/.local/bin" $PATH

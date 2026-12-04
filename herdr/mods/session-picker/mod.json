@@ -1,0 +1,19 @@
+{
+  "place": "none",
+  "title": "Session Picker",
+  "overlay": {
+    "kind": "popup",
+    "at": "top",
+    "offset": 36,
+    "width": 860,
+    "height": 0.78
+  },
+  "palette": [
+    {
+      "title": "Resume Agent Session",
+      "command": "mod.open",
+      "args": { "name": "session-picker" },
+      "words": "claude codex resume history sessions picker"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "place": "none",
+  "overlay": {
+    "kind": "popup",
+    "at": "top",
+    "offset": 10,
+    "width": 118,
+    "height": 28
+  }
+}

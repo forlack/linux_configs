@@ -1,0 +1,8 @@
+{
+  "place": "none",
+  "overlay": {
+    "kind": "dialog",
+    "width": 540,
+    "height": 264
+  }
+}

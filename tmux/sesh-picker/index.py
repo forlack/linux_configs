@@ -109,6 +109,9 @@ def parse_codex(path: Path):
             t = d.get("type")
             p = d.get("payload", {})
             if t == "session_meta":
+                src = p.get("source")
+                if isinstance(src, dict) and "subagent" in src:
+                    return None
                 uuid = p.get("id", uuid)
                 cwd = p.get("cwd", cwd)
                 ts = p.get("timestamp", ts)
@@ -166,9 +169,12 @@ def main():
             rows.append(cached[1])
             return
         try:
-            _start, cwd, uuid, title = parser(path)
+            parsed = parser(path)
         except Exception:
             return
+        if parsed is None:
+            return
+        _start, cwd, uuid, title = parsed
         # Sort/date by file mtime, not session start time: the .jsonl is
         # appended to on every turn, so mtime = last activity = "recently used".
         epoch = mtime

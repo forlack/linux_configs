@@ -1,0 +1,17 @@
+{
+  "place": "none",
+  "title": "Agent Quota",
+  "overlay": {
+    "kind": "popup",
+    "width": 360,
+    "height": 470
+  },
+  "palette": [
+    {
+      "title": "Agent Quota Usage",
+      "command": "mod.open",
+      "args": { "name": "quota-popup" },
+      "words": "quota usage limits claude codex agy remaining"
+    }
+  ]
+}
