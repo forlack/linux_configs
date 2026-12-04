@@ -45,6 +45,7 @@
     "cmd-shift-z": "pane.zoom",
     "cmd-shift-b": "layout.toggle:sidebar",
     "cmd-k": "mod.open:cosmic-picker",
+    "`": "mod.open:cosmic-picker",
     "cmd-shift-p": "app.palette",
     "cmd-,": "app.settings",
     "cmd-?": "app.help",
