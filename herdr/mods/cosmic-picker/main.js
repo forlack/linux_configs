@@ -246,19 +246,18 @@ export default class Picker extends View {
         .px(10)
         .h(32)
         .rounded(7)
-        .gap(8)
+        .gap(10)
         .items_center()
         .cursor_pointer()
         .when(on, (el) => el.bg(t.hover))
         .hover((s) => s.bg(t.hover))
         .on_click(() => this.go(r))
-        .child(div().w(7).h(7).rounded(4).flex_none().bg(spaceColor(t, r.w)))
-        .child(div().flex_none().max_w(130).truncate().font_semibold().text_color(t.accent).child(r.w.name))
-        .child(this.glyph(t, r.ctx.status))
+        .child(h_flex().w(14).flex_none().items_center().justify_center().child(this.glyph(t, r.ctx.status)))
+        .child(div().w(110).flex_none().truncate().font_semibold().text_color(spaceColor(t, r.w)).child(r.w.name))
         .child(div().flex_1().min_w(0).truncate().text_color(t.foreground).when(here, (d) => d.font_semibold()).child(r.label))
-        .when(r.ctx.status === "blocked", (el) => el.child(div().text_size(11).text_color(t.blocked).child("needs you")))
-        .when(r.ctx.status === "done", (el) => el.child(div().text_size(11).text_color(t.done).child("finished")))
-        .child(div().text_size(11).text_color(t.dim).child(who + (r.team ? `  +${r.team}` : "")));
+        .when(r.ctx.status === "blocked", (el) => el.child(div().flex_none().text_size(11).text_color(t.blocked).child("needs you")))
+        .when(r.ctx.status === "done", (el) => el.child(div().flex_none().text_size(11).text_color(t.done).child("finished")))
+        .child(div().flex_none().text_size(11).text_color(t.dim).child(who + (r.team ? `  +${r.team}` : "")));
     };
 
     return v_flex()
