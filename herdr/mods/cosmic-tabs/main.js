@@ -309,11 +309,25 @@ export default class Tabs extends View {
       .on_window_mouse_move(e => { if (e.pressed_button !== "left") this.pressed = null; })
       .on_mouse_up("left", () => { this.pressed = null; })
       .on_scroll_wheel(e => this.wheel(e))
-      .when(Boolean(sidebar?.hidden), el => el.child(h_flex().h(TAB_HEIGHT).self_end().flex_none().items_center()
-        .child(Button.new("restore-sidebar").size(28).flex_none().flex().items_center().justify_center().rounded(6)
-          .text_color(t.muted).hover(s => s.bg(t.hover).text_color(t.foreground)).focus(s => s.bg(t.selected))
-          .accessibility_label("Show sidebar").tooltip("Show sidebar").on_mouse_down("left", stop)
-          .on_click(toggleSidebar).child(svg("mods/workspace-chrome/sidebar.svg").size(15)))))
+      .when(Boolean(sidebar?.hidden), el => {
+        const spaceColorKey = shared("space.colors")?.[space?.id] ?? "ansi6";
+        const spaceColor = t[spaceColorKey] ?? t.accent;
+        return el.child(h_flex().h(TAB_HEIGHT).self_end().flex_none().items_center().gap(6).mr(4)
+          .child(Button.new("restore-sidebar").size(28).flex_none().flex().items_center().justify_center().rounded(6)
+            .text_color(t.muted).hover(s => s.bg(t.hover).text_color(t.foreground)).focus(s => s.bg(t.selected))
+            .accessibility_label("Show sidebar").tooltip("Show sidebar").on_mouse_down("left", stop)
+            .on_click(toggleSidebar).child(svg("mods/workspace-chrome/sidebar.svg").size(15)))
+          .when(Boolean(space), row => row
+            .child(h_flex().id("top-space-pill").h(26).px(8).gap(6).flex_none().items_center().rounded(6).cursor_pointer()
+              .bg(t.raised).border_1().border_color(t.border)
+              .hover(s => s.bg(t.hover).border_color(spaceColor))
+              .tooltip("Switch space / tab (`)")
+              .on_mouse_down("left", stop)
+              .on_click(() => openOverlay({ mod: "cosmic-picker", kind: "popup", at: "top", offset: 40, width: 640, height: 0.8 }))
+              .child(div().w(6).h(6).rounded(3).flex_none().bg(spaceColor))
+              .child(div().max_w(140).truncate().text_size(12).font_semibold().text_color(spaceColor).child(space.name)))
+            .child(div().w(1).h(14).bg(t.border).flex_none())));
+      })
       .child(div().relative().flex_initial().min_w(0).h_full()
         .child(h_flex().id("tab-scroll").h_full().items_end().overflow_x_scroll().track_scroll(this.scroll)
           .on_size_change((_size, cx) => { if (active >= 0) { this.scroll.scroll_to_item(active); cx.notify(); } })
