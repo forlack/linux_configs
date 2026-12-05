@@ -161,6 +161,8 @@ export default class Picker extends View {
     const t = theme();
     const rows = this.rows();
     const pickable = rows.filter((r) => r.kind !== "head");
+    const maxSpaceChars = Math.max(2, ...rows.filter((r) => r.kind === "ctx").map((r) => (r.w.name ?? "").length));
+    const spaceColW = Math.min(160, Math.max(36, Math.round(maxSpaceChars * 7.5) + 10));
     // Opens on where you are.
     if (this.at === null) this.at = Math.max(0, pickable.findIndex((r) => r.kind === "ctx" && r.w.active && r.ctx.active));
     this.at = Math.min(this.at, pickable.length - 1);
@@ -253,11 +255,11 @@ export default class Picker extends View {
         .hover((s) => s.bg(t.hover))
         .on_click(() => this.go(r))
         .child(h_flex().w(14).flex_none().items_center().justify_center().child(this.glyph(t, r.ctx.status)))
+        .child(div().w(spaceColW).flex_none().truncate().font_semibold().text_color(spaceColor(t, r.w)).child(r.w.name))
         .child(div().flex_1().min_w(0).truncate().text_color(t.foreground).when(here, (d) => d.font_semibold()).child(r.label))
         .when(r.ctx.status === "blocked", (el) => el.child(div().flex_none().text_size(11).text_color(t.blocked).child("needs you")))
         .when(r.ctx.status === "done", (el) => el.child(div().flex_none().text_size(11).text_color(t.done).child("finished")))
-        .child(div().w(100).flex_none().truncate().text_right().font_semibold().text_size(11.5).text_color(spaceColor(t, r.w)).child(r.w.name))
-        .child(div().w(95).flex_none().truncate().text_right().text_size(11).text_color(t.dim).child(who + (r.team ? ` +${r.team}` : "")));
+        .child(div().flex_none().text_size(11).text_color(t.dim).child(who + (r.team ? `  +${r.team}` : "")));
     };
 
     return v_flex()
